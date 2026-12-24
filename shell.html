@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#762f32">
+<title>川魚堂 藥膳火鍋｜AI 行銷與進貨工作台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style id="rwdStyles">
+:root{--wine:#762f32;--dark:#48232a;--amber:#c47b3c;--gold:#e2b56f;--paper:#f7f1e7;--card:#fffaf2;--ink:#2d2522;--muted:#766a61;--line:#e5d8c8;--green:#28634d;--red:#a13c3c}
+*{box-sizing:border-box}
+html, body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;line-height:1.65;background-image:radial-gradient(circle at 10% 0%,#fffaf2,transparent 38%),radial-gradient(circle at 95% 20%,#efe0cc,transparent 30%)}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d99a45;outline-offset:2px}
+.wrap{width:min(1180px,calc(100% - 32px));max-width:100%;margin:auto}
+.header{background:linear-gradient(135deg,var(--dark),var(--wine),#93503b);color:#fff9ef}
+.header-inner{padding:20px 0 12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand>div{min-width:0}
+.brand-mark{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border:1px solid #ffffff55;border-radius:15px;background:#ffffff12}
+.brand h1{font-size:clamp(1.15rem,3vw,1.55rem);margin:0;overflow-wrap:anywhere}
+.brand p{margin:2px 0;color:#f4d9bd;font-size:.85rem}
+.badges{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.badge{border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;background:#eee5da;color:#655a51}
+.badge.gold{background:#f3d49e;color:#573722}
+.quick{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:8px 0 12px}
+.quick a{min-height:44px;display:inline-flex;align-items:center;padding:7px 12px;border:1px solid #ffffff35;border-radius:10px;background:#ffffff12;text-decoration:none;white-space:nowrap;font-size:.86rem}
+.tabs{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0}
+.tab{min-height:52px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--muted);font-weight:700;padding:8px}
+.tab.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+.mobile-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:90;gap:2px;padding:.35rem .25rem .5rem;padding-bottom:calc(env(safe-area-inset-bottom) + 0.5rem);background:#fffaf2f5;border-top:1px solid var(--line);box-shadow:0 -5px 20px #48232a18;backdrop-filter:blur(10px)}
+.mobile-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:56px;padding:4px 2px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:.72rem;font-weight:700}
+.mobile-tab svg{width:22px;height:22px;flex:0 0 auto}
+.mobile-tab.active{background:#f3e2d5;color:var(--wine)}
+main{padding-bottom:35px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:4px 0 18px}
+.head h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.25;margin:2px 0 5px;color:var(--dark)}
+.head p{margin:0;color:var(--muted)}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;color:var(--amber);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #5b36250a;margin-bottom:18px;min-width:0}
+.card h3{font-size:1.12rem;margin:0 0 8px;color:var(--dark)}
+.card h4{font-size:1rem;margin:16px 0 8px}
+.card p{margin:6px 0}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.tiny{font-size:.78rem}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:126px;min-width:0}
+.metric .num{font-size:2rem;font-weight:800;color:var(--wine);line-height:1.1;margin:8px 0}
+.metric .label{font-weight:700;font-size:.88rem}
+.metric .hint{font-size:.76rem;color:var(--muted)}
+.notice{border:1px solid #e4c88f;background:#fff5df;color:#684c29;border-radius:13px;padding:12px 14px;margin:0 0 18px;overflow-wrap:anywhere}
+.notice.error{border-color:#e5b4b4;background:#fff0f0;color:#8d3030}
+.notice.success{border-color:#b7d9c5;background:#eef8f1;color:#245841}
+.empty{border:1px dashed #cdbda9;border-radius:13px;padding:20px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--dark)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow-step{border-radius:10px;background:#f3e9dc;padding:7px 10px;font-size:.84rem;font-weight:700}
+.flow-arrow{color:var(--amber);font-size:1.2rem}
+.business{background:linear-gradient(135deg,#fffaf2,#f5e9d9);border-color:#dfc6a7}
+.business dl{display:grid;grid-template-columns:130px 1fr;gap:5px 12px}
+.business dt{color:var(--muted)}
+.business dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+label.field{display:block;margin-bottom:12px;min-width:0}
+label.field>span{display:block;font-size:.86rem;font-weight:700;margin-bottom:5px;color:#54483f}
+input,select,textarea{width:100%;max-width:100%;border:1px solid #d8c8b6;border-radius:10px;background:#fffdf9;color:var(--ink);padding:10px 11px;min-height:44px}
+textarea{resize:vertical;min-height:100px}
+input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--wine);padding:0}
+input[type=file]{padding:7px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.formgrid .full{grid-column:1/-1}
+.actions,.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.9rem;text-decoration:none}
+.btn.primary{background:var(--wine);color:#fff;border-color:var(--wine)}
+.btn.secondary{background:#fffaf2;color:var(--wine);border-color:#d8c3aa}
+.btn.gold{background:#f2d49e;color:#573722;border-color:#e2bd7e}
+.btn.danger{background:#fff5f3;color:var(--red);border-color:#e4bcbc}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn.small{min-height:44px;padding:8px 12px;font-size:.84rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{cursor:not-allowed}
+.tag{display:inline-block;border-radius:999px;background:#f0e2d1;color:#75532f;padding:2px 8px;font-size:.75rem;margin:2px 3px 2px 0}
+.tag.green{background:#e0eee3;color:#285b45}
+.tag.red{background:#f7e1e1;color:#8d3030}
+.record{border:1px solid var(--line);border-radius:13px;background:#fffdf9;padding:13px;margin:10px 0;min-width:0}
+.record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.record-head h4{margin:0;overflow-wrap:anywhere}
+.record p{white-space:pre-wrap;overflow-wrap:anywhere}
+.platforms{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.platforms label{display:inline-flex;align-items:center;gap:7px;background:#f5ecdf;border:1px solid #e5d5c1;border-radius:9px;padding:8px 10px;font-size:.86rem}
+.canvas-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:18px}
+.preview{background:#e9ddce;border-radius:14px;padding:12px;text-align:center;min-width:0}
+.preview canvas{display:block;width:100%;height:auto;max-width:360px;margin:auto;background:var(--wine)}
+.chart{width:100%;max-height:150px}
+.price{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;min-width:0}
+.price-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price-num{font-size:1.35rem;font-weight:800;color:var(--wine)}
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:600px}
+th,td{border-bottom:1px solid var(--line);padding:9px 7px;text-align:left;vertical-align:top}
+th{background:#f7eee2}
+.toasts{position:fixed;right:18px;bottom:18px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(390px,calc(100% - 36px))}
+.toast{background:#2d2522;color:#fff;border-radius:11px;padding:11px 14px;box-shadow:0 8px 30px #0003;font-size:.88rem;overflow-wrap:anywhere}
+.toast.error{background:#8d3030}
+.toast.success{background:#285b45}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 16px 28px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px}
+summary{cursor:pointer;font-weight:700;color:var(--wine);min-height:44px;display:flex;align-items:center}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#2d2522;color:#f8e9d5;border-radius:10px;padding:14px;font-size:.78rem;max-height:420px;overflow:auto;max-width:100%}
+code{overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.hint{background:#f5ecdf;border-radius:10px;padding:10px 12px;font-size:.82rem;color:#67574a;margin:10px 0;overflow-wrap:anywhere}
+.sync-status{display:grid;gap:5px;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffdf9;overflow-wrap:anywhere}
+.sync-status p{margin:0}
+.check-list{display:grid;gap:8px;margin-top:12px}
+.check-item{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9}
+.check-item.pass{border-color:#b7d9c5;background:#eef8f1}
+.check-item.fail{border-color:#e5b4b4;background:#fff0f0}
+.check-item p{margin:3px 0 0}
+.modal-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:12px;background:#2d2522a8}
+.modal{width:min(560px,calc(100% - 24px));max-height:90dvh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:16px;padding:20px;box-shadow:0 20px 60px #0005}
+.modal h3{margin-top:0}
+@media(min-width:768px){.tabs{display:grid}.mobile-tabs{display:none}main.pb-24{padding-bottom:35px}}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.canvas-layout{grid-template-columns:1fr}}
+@media(max-width:767px){main.pb-24{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}.wrap{width:calc(100% - 22px)}.brand-mark{width:40px;height:40px}.badges{max-width:120px}.card{padding:15px;border-radius:14px}.grid2,.formgrid{grid-template-columns:1fr}.metrics{gap:8px}.metric{padding:12px;min-height:118px}.metric .num{font-size:1.65rem}.head{display:block}.head>.btn{margin-top:10px}.business dl{grid-template-columns:100px 1fr;font-size:.85rem}.btn{min-height:46px}.toasts{right:11px;bottom:calc(92px + env(safe-area-inset-bottom))}input:not([type=hidden]),select,textarea{font-size:16px!important}.tablewrap{max-width:100%;overflow-x:auto}}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{min-height:48px;font-size:.82rem}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap header-inner"><div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 14h22l-2 11a4 4 0 0 1-4 3H11a4 4 0 0 1-4-3L5 14Z" stroke="currentColor" stroke-width="2"/><path d="M3 14h26M11 10c-2-2 2-3 0-6M17 10c-2-2 2-3 0-6M23 10c-2-2 2-3 0-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><h1 id="shopTitle">川魚堂 藥膳火鍋</h1><p>免費版 AI 行銷與進貨工作台｜本機優先</p></div></div><div class="badges"><span class="badge gold" id="sampleBadge" hidden>測試模式</span><span class="badge" id="storageBadge">本機儲存</span></div></div><nav class="wrap quick" id="quickLinks" aria-label="快速跳轉"></nav></header>
+<main class="wrap pb-24"><nav class="tabs hidden md:grid" id="tabs" aria-label="電腦版工作台分頁"></nav><div id="app"></div></main>
+<footer><p>本工具不自動爬蟲、不自動發文、也不自動呼叫 AI。AI 文案與送貨單辨識請手動複製到對應免費版服務。</p><p>資料預設只存在這台裝置；公開部署前請勿公開同步網址或備份檔。</p></footer>
+<nav class="mobile-tabs md:hidden" id="mobileTabs" aria-label="手機版五格導覽"></nav>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div><input type="file" id="jsonFile" accept="application/json,.json" hidden>
+<div class="modal-backdrop" id="modal" hidden><section class="modal max-h-[90dvh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h3 id="modalTitle"></h3><div id="modalBody"></div><div class="btnrow"><button type="button" class="btn secondary" data-action="modal-cancel">取消</button><button type="button" class="btn primary" data-action="modal-confirm" id="modalConfirm">確認</button></div></section></div>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
