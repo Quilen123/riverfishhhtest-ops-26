@@ -5,7 +5,7 @@
 
 ## 1. 直接體驗入口
 
-[**直接體驗連結：開啟 index.html**](./index.html)
+[**直接體驗連結**](https://quilen123.github.io/riverfishhhtest-ops-26/)
 
 ## 2. 為什麼做這個方案（背景與取捨）
 
@@ -64,7 +64,7 @@ flowchart LR
 
 | 工具 | 用在哪裡 | 每月費用與邊界 |
 |---|---|---|
-| GitHub Pages | 託管單檔 `index.html` | 0 元；正式網址待填。 |
+| GitHub Pages | 託管單檔 `index.html` | 0 元；正式網址還沒有。 |
 | Gemini 免費版 | 手動讀送貨單照片、整理長篇同業文字 | 0 元；有使用上限，辨識結果要核對。 |
 | Claude 免費版 | 手動產生整週貼文、Reels 腳本與輪播 | 0 元；工具只產生 Prompt，不自動呼叫。 |
 | ChatGPT／GPT 免費版 | 備援接續、除錯；特殊氛圍底圖才考慮手動生圖 | 0 元；本工具不自動呼叫 GPT。 |
@@ -96,9 +96,8 @@ flowchart LR
 
 1. 先用 Gemini 協助拆解需求與流程。
 2. 尋找並套用合適的設計 skills，減少 AI 感。
-3. 由 Claude 主力生成 `index.html` 並回測。
+3. 由 Opencode 主力生成 `index.html` 並回測。
 4. ChatGPT 備援接續與除錯。
-5. 實測確認後部署至 GitHub Pages；正式網址：[請填入：GitHub Pages 正式網址]
 
 ## 9. 直接使用與維護
 
