@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36820757/README.md)
 # 川魚堂 藥膳火鍋 AI 行銷與營運工作台
 
 免登入、免註冊、打開就能用的單檔工具，協助老闆把三個情境串起來，以拉高社群產出與營運效率為目標。
